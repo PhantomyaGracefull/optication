@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Optication | Vertretung für Augenoptiker</title>
+
+    <meta
+        name="description"
+        content="Urlaubsvertretung, Krankheitsvertretung und Kurzzeitverträge für Augenoptikbetriebe in Deutschland, Österreich und der Schweiz."
+    >
+
+    <style>
+        :root {
+            --nachtblau: #061b35;
+            --weiss: #fffdf9;
+            --creme: #f2dfbd;
+            --creme-hell: #f7f3eb;
+            --linie: #d9d5cc;
+            --text-grau: #405069;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--weiss);
+            color: var(--nachtblau);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* HEADER */
+
+        header {
+            min-height: 108px;
+            padding: 20px clamp(24px, 6vw, 92px);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+
+            background: rgba(255, 253, 249, 0.97);
+            border-bottom: 1px solid var(--linie);
+        }
+
+        .logo {
+            display: block;
+            width: min(510px, 48vw);
+        }
+
+        .logo img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }           
+
+        nav {
+            display: flex;
+            gap: clamp(18px, 3vw, 42px);
+
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            padding: 10px 0;
+            border-bottom: 1px solid transparent;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            border-color: var(--nachtblau);
+        }
+
+        /* STARTBEREICH */
+
+        .hero {
+            position: relative;
+            min-height: 690px;
+            overflow: hidden;
+
+            padding:
+                clamp(80px, 11vw, 150px)
+                clamp(24px, 9vw, 140px)
+                72px;
+
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: end;
+            gap: 70px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 75px;
+            right: -170px;
+
+            width: 470px;
+            height: 470px;
+
+            border: 1px solid var(--creme);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: "✦";
+            position: absolute;
+            top: 140px;
+            right: 14%;
+
+            color: #c6a66f;
+            font-size: 1.6rem;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        h1 {
+            max-width: 950px;
+            margin: 0;
+
+            font-size: clamp(4rem, 8.8vw, 9rem);
+            font-weight: 700;
+            line-height: 0.88;
+            letter-spacing: -0.045em;
+        }
+
+        .hero h3 {
+            margin: 38px 0 0;
+
+            font-size: clamp(1.65rem, 3vw, 3rem);
+            line-height: 1.1;
+        }
+
+        .claim {
+            max-width: 630px;
+            margin: 16px 0 0;
+
+            color: var(--text-grau);
+            font-size: clamp(1.2rem, 2vw, 1.75rem);
+            line-height: 1.5;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .button {
+            min-height: 52px;
+            padding: 0 24px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid var(--nachtblau);
+
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .button-dunkel {
+            background: var(--nachtblau);
+            color: white;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(6, 27, 53, 0.12);
+        }
+
+        .vertretungsarten {
+            display: flex;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+
+            border-left: 1px solid var(--linie);
+        }
+
+        .vertretungsarten span {
+            padding: 18px 14px;
+
+            border-top: 1px solid var(--linie);
+
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        /* DIENSTLEISTUNGEN */
+
+        .dienstleistungen {
+            padding:
+                clamp(80px, 10vw, 140px)
+                clamp(24px, 9vw, 140px);
+
+            background: var(--creme-hell);
+            border-top: 1px solid #ebe3d6;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: clamp(2.6rem, 5.3vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.02;
+            letter-spacing: -0.045em;
+        }
+
+        .dienstleistungen h2 {
+            margin-bottom: 70px;
+        }
+
+        .leistungsfelder {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+
+            border-top: 1px solid #b9b2a5;
+            border-bottom: 1px solid #b9b2a5;
+        }
+
+        .leistungsfeld {
+            min-height: 180px;
+            padding: 30px 24px;
+
+            display: flex;
+            align-items: flex-end;
+
+            border-right: 1px solid #b9b2a5;
+        }
+
+        .leistungsfeld:last-child {
+            border-right: none;
+        }
+
+        .leistungsfeld h3 {
+            margin: 0;
+
+            font-size: clamp(1.35rem, 2vw, 2rem);
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        /* PROFIL */
+
+        .profil {
+            padding:
+                clamp(85px, 11vw, 150px)
+                clamp(24px, 9vw, 140px);
+
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: clamp(50px, 10vw, 150px);
+
+            background: var(--nachtblau);
+            color: white;
+        }
+
+        .kleine-ueberschrift {
+            margin: 0 0 22px;
+
+            color: var(--creme);
+            font-size: 0.77rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .profil-text {
+            align-self: end;
+        }
+
+        .profil-text > p {
+            max-width: 620px;
+            margin: 0 0 55px;
+
+            color: #d9e0e8;
+            font-size: 1.16rem;
+            line-height: 1.75;
+        }
+
+        dl,
+        dt,
+        dd {
+            margin: 0;
+        }
+
+        dl > div {
+            padding: 22px 0;
+
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 24px;
+
+            border-top: 1px solid rgba(255, 255, 255, 0.24);
+        }
+
+        dt {
+            color: var(--creme);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        dd {
+            line-height: 1.5;
+        }
+
+        /* KONTAKT */
+
+        .kontakt {
+            padding:
+                clamp(85px, 11vw, 150px)
+                clamp(24px, 9vw, 140px);
+
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: clamp(60px, 9vw, 130px);
+        }
+
+        .kontakt .kleine-ueberschrift {
+            color: #765f39;
+        }
+
+        .kontakt h2 {
+            font-size: clamp(2.2rem, 4.2vw, 4.5rem);
+        }
+
+        .kontaktdaten {
+            align-self: end;
+            border-top: 1px solid var(--nachtblau);
+        }
+
+        .kontaktdaten a {
+            display: block;
+            padding: 26px 4px;
+            border-bottom: 1px solid var(--linie);
+        }
+
+        .kontaktdaten small {
+            display: block;
+            margin-bottom: 9px;
+
+            color: #765f39;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .kontaktdaten strong {
+            font-size: clamp(1.2rem, 2.1vw, 1.85rem);
+            overflow-wrap: anywhere;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 38px clamp(24px, 6vw, 92px);
+
+            display: grid;
+            grid-template-columns: 250px 1fr auto;
+            align-items: center;
+            gap: 35px;
+
+            border-top: 1px solid var(--linie);
+
+            font-size: 0.72rem;
+            letter-spacing: 0.05em;
+        }
+
+        footer img {
+            width: 250px;
+            height: auto;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        .creator {
+            color: #6f7783;
+            text-align: right;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+            header {
+                align-items: flex-start;
+            }
+
+            .logo img {
+                width: min(430px, 57vw);
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 2px;
+            }
+
+            .leistungsfelder {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .leistungsfeld {
+                border-bottom: 1px solid #b9b2a5;
+            }
+
+            .profil,
+            .kontakt {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                grid-template-columns: 220px 1fr;
+            }
+
+            footer img {
+                width: 220px;
+            }
+
+            .creator {
+                grid-column: 1 / -1;
+                text-align: left;
+            }
+        }
+
+        /* HANDY */
+
+        @media (max-width: 620px) {
+            header {
+                min-height: auto;
+                padding: 18px 20px;
+                display: block;
+            }
+
+            .logo img {
+                width: 100%;
+                max-width: 390px;
+            }
+
+            nav {
+                margin-top: 18px;
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 10px;
+                font-size: 0.64rem;
+            }
+
+            .hero {
+                min-height: 610px;
+                padding-top: 82px;
+                grid-template-columns: 1fr;
+            }
+
+            .hero::before {
+                width: 300px;
+                height: 300px;
+                right: -170px;
+            }
+
+            h1 {
+                font-size: clamp(3.3rem, 17vw, 5.2rem);
+            }
+
+            .vertretungsarten {
+                writing-mode: initial;
+                transform: none;
+                flex-wrap: wrap;
+
+                border-top: 1px solid var(--linie);
+                border-left: none;
+            }
+
+            .vertretungsarten span {
+                padding: 14px 12px;
+                border-top: none;
+                border-right: 1px solid var(--linie);
+            }
+
+            .leistungsfelder {
+                grid-template-columns: 1fr;
+            }
+
+            .leistungsfeld {
+                min-height: 130px;
+                border-right: none;
+            }
+
+            dl > div {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            footer {
+                grid-template-columns: 1fr;
+            }
+
+            footer img {
+                 width: 250px;
+                 height: auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .button {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="logo" href="#start" aria-label="Optication – Startseite">
+            <img src="optication-logo.png" alt="Optication">
+        </a>
+
+        <nav aria-label="Hauptnavigation">
+            <a href="#leistungen">Leistungen</a>
+            <a href="#profil">Profil</a>
+            <a href="#kontakt">Kontakt</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="start">
+            <div class="hero-text">
+                <h1>Vertretung für<br>Augenoptiker</h1>
+
+                <h3>Ihr optischer Knappe auf Zeit.</h3>
+
+                <p class="claim">
+                    Denn Fachpersonal und Zeit sind ein knappes Gut.
+                </p>
+
+                <div class="buttons">
+                    <a class="button button-dunkel" href="#kontakt">
+                        Vertretung anfragen
+                    </a>
+
+                    <a class="button" href="#leistungen">
+                        Leistungen ansehen
+                    </a>
+                </div>
+            </div>
+
+            <aside class="vertretungsarten" aria-label="Einsatzarten">
+                <span>Urlaub</span>
+                <span>Krankheit</span>
+                <span>Kurzzeitverträge</span>
+            </aside>
+        </section>
+
+        <section class="dienstleistungen" id="leistungen">
+            <h2>Meine Dienstleistungen</h2>
+
+            <div class="leistungsfelder">
+                <article class="leistungsfeld">
+                    <h3>Beratung &amp; Verkauf</h3>
+                </article>
+
+                <article class="leistungsfeld">
+                    <h3>Refraktion</h3>
+                </article>
+
+                <article class="leistungsfeld">
+                    <h3>Werkstatt</h3>
+                </article>
+
+                <article class="leistungsfeld">
+                    <h3>Kontaktlinsenanpassung</h3>
+                </article>
+
+                <article class="leistungsfeld">
+                    <h3>Sicherer Betriebsalltag</h3>
+                </article>
+            </div>
+        </section>
+
+        <section class="profil" id="profil">
+            <div>
+                <p class="kleine-ueberschrift">Qualifikation</p>
+
+                <h2>
+                    Augenoptikermeisterin<br>
+                    und Betriebswirtin (HWK)
+                </h2>
+            </div>
+
+            <div class="profil-text">
+                <p>
+                    Professionelle Unterstützung für Augenoptikbetriebe –
+                    verlässlich, erfahren und direkt im Tagesgeschäft einsetzbar.
+                </p>
+
+                <dl>
+                    <div>
+                        <dt>Einsatzgebiet</dt>
+                        <dd>Deutschland · Österreich · Schweiz</dd>
+                    </div>
+
+                    <div>
+                        <dt>Sprachen</dt>
+                        <dd>Deutsch · Englisch · Französisch</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="kontakt" id="kontakt">
+            <div>
+                <p class="kleine-ueberschrift">Direkter Kontakt</p>
+
+                <h2>
+                    Wenn Sie einen Knappen auf Zeit zur Unterstützung
+                    in Ihrem Betrieb benötigen, freue ich mich auf Ihre Nachricht.
+                </h2>
+            </div>
+
+            <div class="kontaktdaten">
+                <a href="tel:+491764320490425">
+                    <small>Telefon &amp; WhatsApp</small>
+                    <strong>+49 01764320490425</strong>
+                </a>
+
+                <a href="mailto:tat.joerss@yahoo.com">
+                    <small>E-Mail</small>
+                    <strong>tat.joerss@yahoo.com</strong>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <img src="optication-logo.png" alt="">
+
+        <p>Vertretung für Augenoptikbetriebe</p>
+
+        <p class="creator">
+            Konzeption &amp; Gestaltung:
+            Phantomya Gracefull · Digital Creator
+        </p>
+    </footer>
+
+</body>
+</html>
